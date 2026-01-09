@@ -1,0 +1,94 @@
+{
+  "name": "AIModel",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f72929e0-34a5-43c3-a7e6-5071f9669652",
+      "name": "When chat message received",
+      "webhookId": "0aa1e875-199f-486f-af53-c8b090feb729"
+    },
+    {
+      "parameters": {
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        160,
+        0
+      ],
+      "id": "9d63bb95-96b5-4b23-a79c-5eb6d7321c43",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-3.2-3b-instruct:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        128,
+        208
+      ],
+      "id": "5358997e-34e1-4555-8c8a-21b04317461e",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "Lc0vJt8p9X9MUA1I",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "174a357d-ca41-4f0e-954e-6dd7fe14ba36",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "61b745a0ae4909922dfc79ce2d778ba5cb19337d6a223e2db9d053634c583e17"
+  },
+  "id": "7orx-ZHNpOKvq2T2ClF-G",
+  "tags": []
+}
